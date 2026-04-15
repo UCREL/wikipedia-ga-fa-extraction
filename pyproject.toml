@@ -1,0 +1,32 @@
+[project]
+name = "wikipedia-ga-fa-extraction"
+version = "0.1.0"
+authors = [
+    { name = "UCREL Research Centre", email = "ucrel@lancaster.ac.uk" },
+]
+description = "Add your description here"
+license = "Apache-2.0"
+license-files = [
+    "LICENSE",
+]
+requires-python = ">=3.13, <3.15"
+dependencies = [
+    "datasets>=4.8.4",
+    "huggingface-hub>=1.10.2",
+    "mariadb>=1.1.14",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.3",
+    "typer>=0.24.1",
+]
+
+[dependency-groups]
+dev = [
+    "coverage>=7.13.5",
+    "pytest>=9.0.2",
+    "ruff>=0.15.7",
+    "ty>=0.0.26",
+]
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
