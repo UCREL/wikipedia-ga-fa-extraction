@@ -38,6 +38,44 @@ def build_code_to_language(languages_yaml: Path) -> dict[str, str]:
         data = yaml.safe_load(f)
     return {entry["wikipedia_code"]: entry["language"] for entry in data["languages"]}
 
+def generate_table(rows: list[tuple[str, str, int, int, int]]) -> str:
+    table = ""
+    # Performs sorting based on language name
+    rows.sort(key=lambda r: r[0])
+
+    col_lang = max(len("Language"), *(len(r[0]) for r in rows))
+    col_code = max(len("Code"), *(len(r[1]) for r in rows))
+    col_total = max(len("Total"), *(len(f"{r[2]:,}") for r in rows))
+    col_ga = max(len("GA"), *(len(f"{r[3]:,}") for r in rows))
+    col_fa = max(len("FA"), *(len(f"{r[4]:,}") for r in rows))
+
+    header = (
+        f"| {'Language':<{col_lang}} | "
+        f"{'Code':<{col_code}} | "
+        f"{'Total':>{col_total}} | "
+        f"{'GA':>{col_ga}} | "
+        f"{'FA':>{col_fa}} |"
+    )
+    separator = (
+        f"| {'-'*3:^{col_lang}} | "
+        f"{'-'*3:^{col_code}} | "
+        f"{'-'*3:^{col_total}} | "
+        f"{'-'*3:^{col_ga}} | "
+        f"{'-'*3:^{col_fa}} |"
+    )
+
+    table += f"{header}\n"
+    table += f"{separator}"
+    for language, code, total, ga, fa in rows:
+        table += (
+            f"\n| {language:<{col_lang}} | "
+            f"{code:<{col_code}} | "
+            f"{total:>{col_total},} | "
+            f"{ga:>{col_ga},} | "
+            f"{fa:>{col_fa},} |"
+        )
+    return table
+
 
 def main(
     data_dir: Annotated[Path, typer.Argument(
@@ -70,41 +108,8 @@ def main(
             raise ValueError(f"Unknown language code: {code}")
         total, ga, fa = count_articles(jsonl_path)
         rows.append((language, code, total, ga, fa))
-
-    # Performs sorting based on language name
-    rows.sort(key=lambda r: r[0])
-
-    col_lang = max(len("Language"), *(len(r[0]) for r in rows))
-    col_code = max(len("Code"), *(len(r[1]) for r in rows))
-    col_total = max(len("Total"), *(len(f"{r[2]:,}") for r in rows))
-    col_ga = max(len("GA"), *(len(f"{r[3]:,}") for r in rows))
-    col_fa = max(len("FA"), *(len(f"{r[4]:,}") for r in rows))
-
-    header = (
-        f"| {'Language':<{col_lang}} | "
-        f"{'Code':<{col_code}} | "
-        f"{'Total':>{col_total}} | "
-        f"{'GA':>{col_ga}} | "
-        f"{'FA':>{col_fa}} |"
-    )
-    separator = (
-        f"| {'-'*3:^{col_lang}} | "
-        f"{'-'*3:^{col_code}} | "
-        f"{'-'*3:^{col_total}} | "
-        f"{'-'*3:^{col_ga}} | "
-        f"{'-'*3:^{col_fa}} |"
-    )
-
-    print(header)
-    print(separator)
-    for language, code, total, ga, fa in rows:
-        print(
-            f"| {language:<{col_lang}} | "
-            f"{code:<{col_code}} | "
-            f"{total:>{col_total},} | "
-            f"{ga:>{col_ga},} | "
-            f"{fa:>{col_fa},} |"
-        )
+    print(generate_table(rows))
+    
 
 
 if __name__ == "__main__":

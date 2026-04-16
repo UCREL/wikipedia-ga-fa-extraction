@@ -1,8 +1,10 @@
 # Wikipedia Good and Featured Article Extraction
 
+Dataset is on the HuggingFace Hub: [ucrelnlp/wikipedia-ga-fa-ids](https://huggingface.co/datasets/ucrelnlp/wikipedia-ga-fa-ids)
+
 This project allows you to extract out the Wikipedia article ID's and titles for articles that are categorised as Good Articles (GA) or Featured Articles (FA) for a list of Wikipedia language sites or just one language site. The data comes from [Wikipedia/Wikimedia SQL table dumps](https://dumps.wikimedia.org/), whereby the dump of data is date/time specific, of which Wikimedia dumps data monthly and only keeps the last 3-4 months of data dumps publicly available.
 
-The repository is split into how to [download](#download-wikipedia-sql-dumps) and then [create/extract](#converting-sql-dumps-into-jsonl-files) the final JSONL data for a given set of languages and a given Wikimedia data dump timestamp of which this data is now available on HuggingFace. A set of [Python scripts](#data-scripts-and-statistics) that extract dataset statistics from the JSONL data. Before running any of the scripts please read the [setup guide](#setup).
+The repository is split into how to [download](#download-wikipedia-sql-dumps) and then [create/extract](#converting-sql-dumps-into-jsonl-files) the final JSONL data for a given set of languages and a given Wikimedia data dump timestamp of which this data is now available on [HuggingFace at ucrelnlp/wikipedia-ga-fa-ids](https://huggingface.co/datasets/ucrelnlp/wikipedia-ga-fa-ids). A set of [Python scripts](#data-scripts-and-statistics) that extract dataset statistics from the JSONL data. Before running any of the scripts please read the [setup guide](#setup).
 
 ## Good and Featured Articles definition
 
@@ -286,6 +288,48 @@ uv run scripts/language_stats_table.py --help
 ╭─ Options ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ --help          Show this message and exit.                                                                                                                                              │
 ╰───────────────────────────────────────────
+```
+
+## Uploading Dataset to HuggingFace
+
+Before uploading to the HuggingFace hub please authenticate using a token from [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens).;
+
+``` bash
+hf auth login
+```
+
+Then to upload;
+
+``` bash
+uv run scripts/upload_to_hugging_hub.py ./data/huggingface_data_readme.md ./data/wikipedia_fa_ga/ data/languages.yaml 2025-12-01 main ucrelnlp/wikipedia-ga-fa-ids
+```
+
+Help information:
+
+```bash
+uv run scripts/upload_to_hugging_hub.py --help
+                                                                                                                                                                                                                  
+ Usage: upload_to_hugging_hub.py [OPTIONS] DATASET_TEMPLATE_PATH DATASET_FOLDER                                                                                                                                   
+                                 LANGUAGES_YAML_FILE WIKIPEDIA_TIMESTAMP                                                                                                                                          
+                                 REVISION REPO_ID                                                                                                                                                                 
+                                                                                                                                                                                                                  
+╭─ Arguments ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ *    dataset_template_path      PATH  The file path to the dataset README template. [required]                                                                                                                 │
+│ *    dataset_folder             PATH  Directory that contains all of the JSONL data files to upload [required]                                                                                                 │
+│ *    languages_yaml_file        PATH  The file path to the languages.yaml file. [required]                                                                                                                     │
+│ *    wikipedia_timestamp        TEXT  The timestamp of the Wikipedia data dump in the following format (YYYY-MM-DD), i.e. 2025-12-01 [required]                                                                │
+│ *    revision                   TEXT  The revision/tag to push the dataset too, i.e. main [required]                                                                                                           │
+│ *    repo_id                    TEXT  The Hugging Face repo id to push the dataset too, i.e. ucrelnlp/wikipedia-ga-fa-ids [required]                                                                           │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ --help          Show this message and exit.                                                                                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+```
+
+If you upload a new data dump timestamp please upload it to the timestamps revision like so (if it is the latest timestamp please also upload it to the `main` revision as well);
+
+``` bash
+uv run scripts/upload_to_hugging_hub.py ./data/huggingface_data_readme.md ./data/wikipedia_fa_ga/ data/languages.yaml 2025-12-01 2025-12-01 ucrelnlp/wikipedia-ga-fa-ids
 ```
 
 ## License
