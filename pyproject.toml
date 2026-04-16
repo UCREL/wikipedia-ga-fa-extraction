@@ -4,7 +4,7 @@ version = "0.1.0"
 authors = [
     { name = "UCREL Research Centre", email = "ucrel@lancaster.ac.uk" },
 ]
-description = "Add your description here"
+description = "Extracts Featured and Good Wikipedia Article IDs and titles"
 license = "Apache-2.0"
 license-files = [
     "LICENSE",
