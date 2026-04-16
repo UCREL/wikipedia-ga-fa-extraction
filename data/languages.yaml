@@ -1,0 +1,62 @@
+languages:
+  - language: English
+    iso_639_3: eng
+    wikipedia_code: en
+    fa_article_names:
+      - "Featured_articles"
+    ga_article_names:
+      - "Good_articles"
+  - language: Dutch
+    iso_639_3: nld
+    wikipedia_code: nl
+    fa_article_names:
+      - "Wikipedia:Etalage-artikelen"
+  - language: Spanish
+    iso_639_3: spa
+    wikipedia_code: es
+    fa_article_names:
+      - "Wikipedia:Artículos_destacados"
+    ga_article_names:
+      - "Wikipedia:Artículos_buenos"
+  - language: Danish
+    iso_639_3: dan
+    wikipedia_code: da
+    fa_article_names:
+      - "Fremragende_artikler"
+    ga_article_names:
+      - "Gode_artikler"
+  - language: Korean
+    iso_639_3: ko
+    wikipedia_code: ko
+    fa_article_names:
+      - "알찬_글"
+    ga_article_names:
+      - "좋은_글"
+  - language: Italian
+    iso_639_3: ita
+    wikipedia_code: it
+    fa_article_names:
+      - "Voci_in_vetrina_su_it.wiki"
+    ga_article_names:
+      - "Voci_di_qualità_su_it.wiki"
+  - language: Portuguese
+    iso_639_3: por
+    wikipedia_code: pt
+    fa_article_names:
+      - "!Artigos_destacados"
+    ga_article_names:
+      - "!Artigos_bons"
+  - language: Chinese
+    iso_639_3: zho
+    wikipedia_code: zh
+    fa_article_names:
+      - "典范条目"
+    ga_article_names:
+      - "優良條目"
+  - language: Finnish
+    iso_639_3: fin
+    wikipedia_code: fi
+    fa_article_names:
+      - "Suositellut_artikkelit"
+    ga_article_names:
+      - "Hyvät_artikkelit"

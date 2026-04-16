@@ -5,3 +5,8 @@ __pycache__
 .ruff_cache
 .pytest_cache
 .coverage
+mariadb_env.env
+data/wikipedia_fa_ga
+data/wikipedia_sql_tables
+!data/wikipedia_fa_ga/.gitkeep
+!data/wikipedia_sql_tables/.gitkeep
