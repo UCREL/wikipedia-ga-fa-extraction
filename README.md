@@ -271,23 +271,24 @@ For more help;
 
 ``` bash
 uv run scripts/language_stats_table.py --help
-                                                                                                                                                                                            
- Usage: language_stats_table.py [OPTIONS] DATA_DIR LANGUAGES_YAML                                                                                                                           
-                                                                                                                                                                                            
- Prints a per-language table of Total, GA, and FA article counts.                                                                                                                           
-                                                                                                                                                                                            
- Reads all JSONL files under the `data_dir`, counts total, GA, and FA                                                                                                                       
- articles for each language, and prints a formatted table.                                                                                                                                  
-                                                                                                                                                                                            
- The `languages_yaml` file is required to map Wikipedia codes to language names.                                                                                                            
-                                                                                                                                                                                            
-╭─ Arguments ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ *    data_dir            PATH  Directory containing per-language JSONL files. [required]                                                                                                 │
-│ *    languages_yaml      PATH  Path to the languages.yaml file for language name lookup. [required]                                                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Options ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ --help          Show this message and exit.                                                                                                                                              │
-╰───────────────────────────────────────────
+                                                                                                                                                                                                                                 
+ Usage: language_stats_table.py [OPTIONS] DATA_DIR LANGUAGES_YAML                                                                                                                                                                
+                                                                                                                                                                                                                                 
+ Prints a per-language table of Total, GA, and FA article counts.                                                                                                                                                                
+                                                                                                                                                                                                                                 
+ Reads all JSONL files under the `data_dir`, counts total, GA, and FA                                                                                                                                                            
+ articles for each language, and prints a formatted table.                                                                                                                                                                       
+                                                                                                                                                                                                                                 
+ The `languages_yaml` file is required to map Wikipedia codes to language names.                                                                                                                                                 
+                                                                                                                                                                                                                                 
+╭─ Arguments ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ *    data_dir            PATH  Directory containing per-language JSONL files. [required]                                                                                                                                      │
+│ *    languages_yaml      PATH  Path to the languages.yaml file for language name lookup. [required]                                                                                                                           │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ --format        [markdown|latex]  Output format for the table. [default: markdown]                                                                                                                                            │
+│ --help                            Show this message and exit.                                                                                                                                                                 │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
 ## Uploading Dataset to HuggingFace

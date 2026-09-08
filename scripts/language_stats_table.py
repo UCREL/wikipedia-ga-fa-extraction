@@ -1,9 +1,15 @@
+import enum
 import json
 from pathlib import Path
 from typing import Annotated
 
 import typer
 import yaml
+
+
+class TableFormat(str, enum.Enum):
+    MARKDOWN = "markdown"
+    LATEX = "latex"
 
 
 def count_articles(jsonl_path: Path) -> tuple[int, int, int]:
@@ -38,7 +44,7 @@ def build_code_to_language(languages_yaml: Path) -> dict[str, str]:
         data = yaml.safe_load(f)
     return {entry["wikipedia_code"]: entry["language"] for entry in data["languages"]}
 
-def generate_table(rows: list[tuple[str, str, int, int, int]]) -> str:
+def generate_markdown_table(rows: list[tuple[str, str, int, int, int]]) -> str:
     table = ""
     # Performs sorting based on language name
     rows.sort(key=lambda r: r[0])
@@ -77,6 +83,41 @@ def generate_table(rows: list[tuple[str, str, int, int, int]]) -> str:
     return table
 
 
+def generate_latex_table(rows: list[tuple[str, str, int, int, int]]) -> str:
+    """Render the rows as a LaTeX ``tabular`` environment."""
+    # Performs sorting based on language name
+    rows.sort(key=lambda r: r[0])
+
+    def escape(text: str) -> str:
+        for char in ("\\", "&", "%", "$", "#", "_", "{", "}", "~", "^"):
+            text = text.replace(char, f"\\{char}")
+        return text
+
+    lines = [
+        r"\begin{tabular}{llrrr}",
+        r"\hline",
+        r"Language & Code & Total & GA & FA \\",
+        r"\hline",
+    ]
+    for language, code, total, ga, fa in rows:
+        lines.append(
+            f"{escape(language)} & {escape(code)} & "
+            f"{total:,} & {ga:,} & {fa:,} \\\\"
+        )
+    lines.append(r"\hline")
+    lines.append(r"\end{tabular}")
+    return "\n".join(lines)
+
+
+def generate_table(
+    rows: list[tuple[str, str, int, int, int]],
+    table_format: TableFormat = TableFormat.MARKDOWN,
+) -> str:
+    if table_format is TableFormat.LATEX:
+        return generate_latex_table(rows)
+    return generate_markdown_table(rows)
+
+
 def main(
     data_dir: Annotated[Path, typer.Argument(
         help="Directory containing per-language JSONL files.",
@@ -87,7 +128,12 @@ def main(
         help="Path to the languages.yaml file for language name lookup.",
         exists=True,
         readable=True,
-    )]
+    )],
+    table_format: Annotated[TableFormat, typer.Option(
+        "--format",
+        help="Output format for the table.",
+        case_sensitive=False,
+    )] = TableFormat.MARKDOWN,
 ) -> None:
     """
     Prints a per-language table of Total, GA, and FA article counts.
@@ -108,7 +154,7 @@ def main(
             raise ValueError(f"Unknown language code: {code}")
         total, ga, fa = count_articles(jsonl_path)
         rows.append((language, code, total, ga, fa))
-    print(generate_table(rows))
+    print(generate_table(rows, table_format))
     
 
 
